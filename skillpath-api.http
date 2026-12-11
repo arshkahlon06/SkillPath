@@ -1,0 +1,15 @@
+### Get all skills
+GET http://localhost:8080/api/skills
+Accept: application/json
+
+### Test missing learning resource
+GET http://localhost:8080/api/resources/99999
+Accept: application/json
+
+### Get an existing resource
+GET http://localhost:8080/api/resources/1
+Accept: application/json
+
+### Test missing resource
+GET http://localhost:8080/api/resources/99999
+Accept: application/json

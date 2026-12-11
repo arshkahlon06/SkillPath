@@ -5,7 +5,10 @@ import ie.dbs.skillpath.entity.LearningResource;
 import ie.dbs.skillpath.entity.Skill;
 import ie.dbs.skillpath.repository.LearningResourceRepository;
 import ie.dbs.skillpath.repository.SkillRepository;
+import ie.dbs.skillpath.exception.ResourceNotFoundException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,6 +16,9 @@ import java.util.List;
 
 @Service
 public class LearningResourceService {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(LearningResourceService.class);
 
     private final LearningResourceRepository resourceRepository;
     private final SkillRepository skillRepository;
@@ -27,7 +33,12 @@ public class LearningResourceService {
     // Add a new learning resource.
     @Transactional
     public LearningResource addResource(LearningResource resource) {
-        return resourceRepository.save(resource);
+        LearningResource savedResource = resourceRepository.save(resource);
+
+        logger.info("Learning resource created: ID={}, Title={}",
+                savedResource.getId(), savedResource.getTitle());
+
+        return savedResource;
     }
 
     // Retrieve all learning resources.
@@ -40,8 +51,9 @@ public class LearningResourceService {
     @Transactional(readOnly = true)
     public LearningResource getResourceById(Long id) {
         return resourceRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Resource not found."));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Learning resource with ID " + id + " was not found."
+                ));
     }
 
     // Update an existing resource.
@@ -64,6 +76,9 @@ public class LearningResourceService {
     public void deleteResource(Long id) {
         LearningResource existing = getResourceById(id);
         resourceRepository.delete(existing);
+
+        logger.info("Learning resource deleted: ID={}, Title={}",
+                existing.getId(), existing.getTitle());
     }
 
     // Link a learning resource to a skill.

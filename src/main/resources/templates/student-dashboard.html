@@ -14,6 +14,12 @@
     <!-- Dashboard Header -->
     <header class="dashboard-header">
         <div>
+            <a th:href="@{/}" class="dashboard-brand">
+                <img src="/images/skillpath-logo.png"
+                     alt="SkillPath"
+                     class="brand-logo">
+            </a>
+
             <span class="eyebrow">STUDENT WORKSPACE</span>
             <h1>Welcome back, <span th:text="${student.fullName}">Student</span></h1>
             <p>Keep building your skills. Your next opportunity starts here.</p>

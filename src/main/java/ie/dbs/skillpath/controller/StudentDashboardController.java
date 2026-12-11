@@ -74,5 +74,23 @@ public class StudentDashboardController {
         );
 
         return "student-dashboard";
+
     }
-}
+
+    @GetMapping("/student/profile")
+    public String studentProfile(
+            Authentication authentication, Model model) {
+
+        User student = userService.findByEmail(authentication.getName())
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Student not found."));
+
+        model.addAttribute("student", student);
+
+        model.addAttribute(
+                "studentSkills",
+                studentSkillService.getStudentSkills(student.getId())
+        );
+
+        return "student-profile";
+    }}

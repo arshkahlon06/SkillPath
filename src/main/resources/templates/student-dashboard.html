@@ -23,6 +23,9 @@
             <span class="eyebrow">STUDENT WORKSPACE</span>
             <h1>Welcome back, <span th:text="${student.fullName}">Student</span></h1>
             <p>Keep building your skills. Your next opportunity starts here.</p>
+            <a th:href="@{/student/profile}" class="button button-secondary">
+                View my profile
+            </a>
         </div>
 
         <form th:action="@{/logout}" method="post">

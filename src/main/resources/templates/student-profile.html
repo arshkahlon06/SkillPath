@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | SkillPath</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="dashboard-page">
+
+<main class="dashboard-container">
+
+    <!-- Profile Header -->
+    <header class="dashboard-header">
+        <div>
+            <a th:href="@{/}" class="dashboard-brand">
+                <img src="/images/skillpath-logo.png"
+                     alt="SkillPath"
+                     class="brand-logo">
+            </a>
+
+            <span class="eyebrow">STUDENT WORKSPACE</span>
+            <h1>My Profile</h1>
+            <p>View your account information and personal skills.</p>
+        </div>
+
+        <div>
+            <a th:href="@{/student/dashboard}"
+               class="button button-outline">
+                Back to dashboard
+            </a>
+        </div>
+    </header>
+
+    <!-- Account Information -->
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ACCOUNT DETAILS</span>
+                <h2>Personal Information</h2>
+                <p>Your registered SkillPath account information.</p>
+            </div>
+        </div>
+
+        <article class="dashboard-card">
+            <span class="card-tag">STUDENT ACCOUNT</span>
+
+            <h3 th:text="${student.fullName}">Student Name</h3>
+
+            <p class="card-description">
+                **Email address:**
+                <span th:text="${student.email}">student@email.com</span>
+            </p>
+
+            <p class="card-description">
+                **Account type:**
+                <span th:text="${student.role}">STUDENT</span>
+            </p>
+
+            <p class="card-description">
+                **Member since:**
+                <span th:text="${student.createdAt}">Account creation date</span>
+            </p>
+        </article>
+    </section>
+
+    <!-- Student Skills -->
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR DEVELOPMENT</span>
+                <h2>My Skills</h2>
+                <p>Your current skills and proficiency levels.</p>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(studentSkills)}">
+            <h3>No skills added yet</h3>
+            <p>Visit your dashboard to start building your skills profile.</p>
+        </div>
+
+        <div class="dashboard-grid"
+             th:unless="${#lists.isEmpty(studentSkills)}">
+
+            <article class="dashboard-card"
+                     th:each="studentSkill : ${studentSkills}">
+
+                <span class="card-tag"
+                      th:text="${studentSkill.skill.category}">
+                    Category
+                </span>
+
+                <h3 th:text="${studentSkill.skill.skillName}">
+                    Skill name
+                </h3>
+
+                <p class="card-description">
+                    Proficiency:
+                    <strong th:text="${studentSkill.proficiencyLevel}">
+                        Beginner
+                    </strong>
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>SkillPath <span>·</span> Keep learning. Keep progressing.</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

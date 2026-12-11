@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="SkillPath helps students organise their skills, track proficiency and discover relevant learning resources.">
+    <title>SkillPath | Skills, Learning and Development</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="home-page">
+
+<!-- Navigation -->
+<header class="site-header">
+    <nav class="navbar container">
+
+        <a th:href="@{/}" class="brand">
+            <span class="brand-icon">S</span>
+            <span>SkillPath</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#how-it-works" class="nav-link">How it works</a>
+            <a href="#about" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-actions">
+            <a th:href="@{/login}" class="login-link">Log in</a>
+            <a th:href="@{/register}" class="button button-small">
+                Create account <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+    </nav>
+</header>
+
+<main>
+
+    <!-- Hero -->
+    <section class="hero-section" id="home">
+
+        <div class="hero-glow purple"></div>
+        <div class="hero-glow blue"></div>
+
+        <div class="container hero-layout">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    A PERSONAL SPACE FOR YOUR DEVELOPMENT
+                </div>
+
+                <h1>
+                    Know your skills.
+                    <span class="gradient-text">Build what comes next.</span>
+                </h1>
+
+                <p>
+                    SkillPath gives you one place to organise your skills,
+                    record your proficiency and discover learning resources
+                    connected to what you want to develop.
+                </p>
+
+                <div class="hero-actions">
+                    <a th:href="@{/register}" class="button">
+                        Create your account
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="#features" class="secondary-button">
+                        Explore the platform
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="note-icon">✦</span>
+                    Organise your skills. Take ownership of your learning.
+                </div>
+
+            </div>
+
+            <!-- Illustrative dashboard preview -->
+            <div class="hero-visual">
+
+                <div class="dashboard-preview">
+
+                    <div class="preview-header">
+                        <div>
+                            <div class="preview-title">SkillPath</div>
+                            <div class="preview-subtitle">Student workspace</div>
+                        </div>
+
+                        <span class="preview-indicator">
+                            <span></span> PLATFORM PREVIEW
+                        </span>
+                    </div>
+
+                    <div class="preview-heading">
+                        <div>
+                            <span class="preview-label">YOUR DEVELOPMENT</span>
+                            <h2>Skills overview</h2>
+                        </div>
+                        <span class="preview-menu">•••</span>
+                    </div>
+
+                    <div class="home-preview-stats">
+
+                        <div class="home-preview-stat">
+                            <span class="home-stat-icon purple">✦</span>
+                            <span class="preview-value">01</span>
+                            <span class="preview-label">Skills profile</span>
+                        </div>
+
+                        <div class="home-preview-stat">
+                            <span class="home-stat-icon blue">↗</span>
+                            <span class="preview-value">02</span>
+                            <span class="preview-label">Learning resources</span>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-skills">
+
+                        <div class="preview-section-heading">
+                            <span>SKILL PROFILE</span>
+                            <span class="preview-view">EXAMPLE</span>
+                        </div>
+
+                        <div class="preview-row">
+                            <div>
+                                <strong>Java</strong>
+                                <div class="preview-subtitle">Programming</div>
+                            </div>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+
+                        <div class="preview-row">
+                            <div>
+                                <strong>Python</strong>
+                                <div class="preview-subtitle">Programming</div>
+                            </div>
+                            <span class="skill-level">Beginner</span>
+                        </div>
+
+                        <div class="preview-row">
+                            <div>
+                                <strong>SQL</strong>
+                                <div class="preview-subtitle">Databases</div>
+                            </div>
+                            <span class="skill-level">Developing</span>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-footer">
+                        <span class="footer-pulse"></span>
+                        Your skills, organised in one place.
+                    </div>
+
+                </div>
+
+                <div class="floating-card">
+                    <span class="floating-icon">✧</span>
+                    <div>
+                        <strong>Keep learning</strong>
+                        <span>Find resources linked to your skills.</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-tag">THE PLATFORM</span>
+
+                <h2>
+                    A more organised approach to
+                    <span class="gradient-text">learning.</span>
+                </h2>
+
+                <p>
+                    SkillPath brings your skills and relevant learning
+                    materials together in one accessible workspace.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon purple">⌘</div>
+                    <span class="feature-number">01 / ORGANISE</span>
+
+                    <h3>Your skills profile</h3>
+
+                    <p>
+                        Add skills to your personal profile and organise
+                        them by category.
+                    </p>
+
+                    <a href="#how-it-works" class="feature-link">
+                        How it works →
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon blue">↗</div>
+                    <span class="feature-number">02 / DEVELOP</span>
+
+                    <h3>Proficiency management</h3>
+
+                    <p>
+                        Record your current proficiency and update your
+                        skill levels as you develop.
+                    </p>
+
+                    <a href="#how-it-works" class="feature-link">
+                        How it works →
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon pink">✧</div>
+                    <span class="feature-number">03 / DISCOVER</span>
+
+                    <h3>Relevant learning resources</h3>
+
+                    <p>
+                        Discover learning materials connected to the
+                        skills listed in your profile.
+                    </p>
+
+                    <a href="#how-it-works" class="feature-link">
+                        How it works →
+                    </a>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="process-section" id="how-it-works">
+
+        <div class="container">
+
+            <div class="process-layout">
+
+                <div class="process-intro">
+                    <span class="section-tag">GETTING STARTED</span>
+
+                    <h2>
+                        Four steps.
+                        <span class="gradient-text">One workspace.</span>
+                    </h2>
+
+                    <p>
+                        Start with the skills you already have and use
+                        SkillPath to organise what you want to learn next.
+                    </p>
+                </div>
+
+                <div class="process-steps">
+
+                    <div class="process-step">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Create your account</h3>
+                            <p>Register and access your personal workspace.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Build your skills profile</h3>
+                            <p>Add skills and record your proficiency levels.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Explore learning resources</h3>
+                            <p>Find materials associated with your selected skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <span class="step-number">04</span>
+                        <div>
+                            <h3>Keep your profile updated</h3>
+                            <p>Review and update your proficiency as you learn.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About and CTA -->
+    <section class="cta-section" id="about">
+
+        <div class="container">
+
+            <div class="cta-card">
+
+                <span class="section-tag">START WITH YOUR SKILLS</span>
+
+                <h2>
+                    Make your next learning step
+                    <span class="gradient-text">count.</span>
+                </h2>
+
+                <p>
+                    Create your SkillPath account, organise your abilities
+                    and explore resources that support your learning goals.
+                </p>
+
+                <a th:href="@{/register}" class="button">
+                    Get started with SkillPath →
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container footer-content">
+
+        <a th:href="@{/}" class="brand">
+            <span class="brand-icon">S</span>
+            <span>SkillPath</span>
+        </a>
+
+        <p>Skills. Learning. Development.</p>
+
+        <span class="copyright">
+            © 2026 SkillPath. All rights reserved.
+        </span>
+
+    </div>
+</footer>
+
+</body>
+</html>

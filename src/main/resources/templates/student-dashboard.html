@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | SkillPath</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard-page">
+
+<main class="dashboard-container">
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div>
+            <span class="eyebrow">STUDENT WORKSPACE</span>
+            <h1>Welcome back, <span th:text="${student.fullName}">Student</span></h1>
+            <p>Keep building your skills. Your next opportunity starts here.</p>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="button button-outline">Sign out</button>
+        </form>
+    </header>
+
+    <!-- Overview -->
+    <section class="dashboard-stats">
+        <article class="stat-card">
+            <span class="stat-label">My skills</span>
+            <strong class="stat-number"
+                    th:text="${#lists.size(studentSkills)}">0</strong>
+            <span class="stat-description">Skills in your profile</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">Available skills</span>
+            <strong class="stat-number"
+                    th:text="${#lists.size(availableSkills)}">0</strong>
+            <span class="stat-description">Skills to explore</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">Recommended resources</span>
+            <strong class="stat-number"
+                    th:text="${#lists.size(recommendedResources)}">0</strong>
+            <span class="stat-description">Resources matched to your skills</span>
+        </article>
+    </section>
+
+    <!-- My Skills -->
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR PROFILE</span>
+                <h2>My Skills</h2>
+                <p>Manage your skills and keep your proficiency levels updated.</p>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(studentSkills)}">
+            <h3>Your skills list is empty</h3>
+            <p>Add your first skill from the available skills section below.</p>
+        </div>
+
+        <div class="dashboard-grid" th:unless="${#lists.isEmpty(studentSkills)}">
+            <article class="dashboard-card skill-card"
+                     th:each="studentSkill : ${studentSkills}">
+
+                <div class="card-topline">
+                    <span class="card-tag">MY SKILL</span>
+                    <span class="level-badge"
+                          th:text="${studentSkill.proficiencyLevel}">Beginner</span>
+                </div>
+
+                <h3 th:text="${studentSkill.skill.skillName}">Skill name</h3>
+
+                <p class="card-description">
+                    Current proficiency level:
+                    <strong th:text="${studentSkill.proficiencyLevel}">Beginner</strong>
+                </p>
+
+                <form class="dashboard-form"
+                      th:action="@{/student/skills/update}" method="post">
+
+                    <input type="hidden" name="studentSkillId"
+                           th:value="${studentSkill.id}">
+
+                    <label>Update proficiency</label>
+                    <select name="proficiencyLevel" required>
+                        <option th:each="level : ${proficiencyLevels}"
+                                th:value="${level}"
+                                th:text="${level}"
+                                th:selected="${level == studentSkill.proficiencyLevel}">
+                        </option>
+                    </select>
+
+                    <button type="submit" class="button button-primary">
+                        Update level
+                    </button>
+                </form>
+
+                <form class="card-secondary-action"
+                      th:action="@{/student/skills/delete}" method="post"
+                      onsubmit="return confirm('Are you sure you want to remove this skill from your profile?');">
+
+                    <input type="hidden" name="studentSkillId"
+                           th:value="${studentSkill.id}">
+
+                    <button type="submit" class="button button-danger">
+                        Remove skill
+                    </button>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <!-- Available Skills -->
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE</span>
+                <h2>Available Skills</h2>
+                <p>Discover skills and add them to your personal profile.</p>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(availableSkills)}">
+            <h3>You've explored all available skills</h3>
+            <p>There are no additional skills to add right now.</p>
+        </div>
+
+        <div class="dashboard-grid" th:unless="${#lists.isEmpty(availableSkills)}">
+            <article class="dashboard-card"
+                     th:each="skill : ${availableSkills}">
+
+                <span class="card-tag" th:text="${skill.category}">Category</span>
+
+                <h3 th:text="${skill.skillName}">Skill name</h3>
+
+                <p class="card-description"
+                   th:text="${skill.description}">
+                    Skill description
+                </p>
+
+                <form class="dashboard-form"
+                      th:action="@{/student/skills/add}" method="post">
+
+                    <input type="hidden" name="skillId"
+                           th:value="${skill.id}">
+
+                    <label>Select your proficiency</label>
+                    <select name="proficiencyLevel" required>
+                        <option value="">Choose level</option>
+                        <option th:each="level : ${proficiencyLevels}"
+                                th:value="${level}"
+                                th:text="${level}">
+                        </option>
+                    </select>
+
+                    <button type="submit" class="button button-primary">
+                        Add to my skills
+                    </button>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <!-- Recommended Learning Resources -->
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">KEEP LEARNING</span>
+                <h2>Recommended Resources</h2>
+                <p>Learning materials connected to the skills in your profile.</p>
+            </div>
+        </div>
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(recommendedResources)}">
+            <h3>No recommendations yet</h3>
+            <p>Add skills to your profile to discover relevant learning resources.</p>
+        </div>
+
+        <div class="dashboard-grid"
+             th:unless="${#lists.isEmpty(recommendedResources)}">
+
+            <article class="dashboard-card resource-card"
+                     th:each="resource : ${recommendedResources}">
+
+                <span class="card-tag"
+                      th:text="${resource.resourceType}">Tutorial</span>
+
+                <h3 th:text="${resource.title}">Resource title</h3>
+
+                <p class="card-description"
+                   th:text="${resource.description}">
+                    Resource description
+                </p>
+
+                <a class="button button-secondary"
+                   th:href="${resource.resourceUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open learning resource
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>SkillPath <span>·</span> Keep learning. Keep progressing.</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

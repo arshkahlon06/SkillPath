@@ -1,0 +1,40 @@
+# ==========================================
+# SKILLPATH - APPLICATION CONFIGURATION
+# ==========================================
+
+spring:
+  application:
+    name: SkillPath
+
+  # PostgreSQL database connection
+  datasource:
+    url: jdbc:postgresql://localhost:5432/skillpath_db
+    username: skillpath_app
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  # JPA and Hibernate configuration
+  jpa:
+    # Keep database access within the service layer
+    open-in-view: false
+
+    # Automatically update database tables during development
+    hibernate:
+      ddl-auto: update
+
+    # Display SQL queries in the console
+    show-sql: true
+
+    # Format generated SQL for readability
+    properties:
+      hibernate:
+        format_sql: true
+
+
+# Application server configuration
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: INFO

@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SkillPath</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="dashboard-page admin-page">
+
+<header class="dashboard-header">
+    <a th:href="@{/admin/dashboard}" class="dashboard-brand">SkillPath<span>.</span></a>
+
+    <div class="header-right">
+        <span class="admin-label">Administrator</span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-outline">Sign out</button>
+        </form>
+    </div>
+</header>
+
+<main class="dashboard-container">
+
+    <!-- Page heading -->
+    <section class="dashboard-intro">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Admin Dashboard</h1>
+            <p class="intro-text">
+                Manage skills, learning resources and the SkillPath community.
+            </p>
+        </div>
+    </section>
+
+    <!-- Feedback messages -->
+    <div th:if="${success}" class="alert alert-success"
+         role="status" th:text="${success}"></div>
+
+    <div th:if="${error}" class="alert alert-error"
+         role="alert" th:text="${error}"></div>
+
+    <!-- Platform overview -->
+    <section class="admin-overview">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">AT A GLANCE</p>
+                <h2>Platform Overview</h2>
+            </div>
+        </div>
+
+        <div class="admin-stats-grid">
+            <article class="admin-stat-card">
+                <span class="stat-icon">✦</span>
+                <p>Total Skills</p>
+                <h3 th:text="${#lists.size(skills)}">0</h3>
+                <span class="stat-note">Skills in the catalogue</span>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="stat-icon">↗</span>
+                <p>Learning Resources</p>
+                <h3 th:text="${#lists.size(resources)}">0</h3>
+                <span class="stat-note">Available learning materials</span>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="stat-icon">◎</span>
+                <p>Registered Users</p>
+                <h3 th:text="${#lists.size(users)}">0</h3>
+                <span class="stat-note">Platform accounts</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- Manage skills -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">SKILLS CATALOGUE</p>
+                <h2>Manage Skills</h2>
+                <p class="section-description">
+                    Add skills that students can include in their profiles.
+                </p>
+            </div>
+        </div>
+
+        <div class="admin-panel">
+            <h3>Add a New Skill</h3>
+
+            <form th:action="@{/admin/skills/add}" method="post"
+                  class="admin-form">
+
+                <div class="form-group">
+                    <label for="skillName">Skill name</label>
+                    <input type="text" id="skillName" name="skillName"
+                           placeholder="e.g. Java" required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category"
+                           placeholder="e.g. Programming" maxlength="100">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description"
+                              placeholder="Briefly describe this skill"
+                              maxlength="500" rows="3"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        + Add Skill
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-list-heading">
+            <h3>Current Skills</h3>
+            <span class="item-count" th:text="${#lists.size(skills)} + ' skills'">0 skills</span>
+        </div>
+
+        <p th:if="${#lists.isEmpty(skills)}" class="empty-state">
+            No skills have been added yet.
+        </p>
+
+        <div class="admin-items-grid">
+            <article class="admin-item-card" th:each="skill : ${skills}">
+                <div class="item-card-top">
+                    <span class="item-category"
+                          th:text="${skill.category != null and !#strings.isEmpty(skill.category) ? skill.category : 'General'}">
+                        Category
+                    </span>
+                </div>
+
+                <h4 th:text="${skill.skillName}">Skill name</h4>
+                <p th:text="${skill.description}">Skill description</p>
+
+                <form th:action="@{/admin/skills/delete}" method="post"
+                      onsubmit="return confirm('Are you sure you want to delete this skill?');">
+                    <input type="hidden" name="skillId" th:value="${skill.id}">
+                    <button type="submit" class="btn btn-danger-outline">
+                        Delete skill
+                    </button>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <!-- Manage learning resources -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">LEARNING LIBRARY</p>
+                <h2>Manage Learning Resources</h2>
+                <p class="section-description">
+                    Add useful learning materials and connect them to relevant skills.
+                </p>
+            </div>
+        </div>
+
+        <div class="admin-panel">
+            <h3>Add a Learning Resource</h3>
+
+            <form th:action="@{/admin/resources/add}" method="post"
+                  class="admin-form">
+
+                <div class="form-group">
+                    <label for="resourceTitle">Resource title</label>
+                    <input type="text" id="resourceTitle" name="title"
+                           placeholder="e.g. Java Programming Tutorial"
+                           required maxlength="150">
+                </div>
+
+                <div class="form-group">
+                    <label for="resourceType">Resource type</label>
+                    <select id="resourceType" name="resourceType" required>
+                        <option value="">Select resource type</option>
+                        <option value="Tutorial">Tutorial</option>
+                        <option value="Video">Video</option>
+                        <option value="Course">Course</option>
+                        <option value="Documentation">Documentation</option>
+                        <option value="Article">Article</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="resourceDescription">Description</label>
+                    <textarea id="resourceDescription" name="description"
+                              placeholder="Describe this learning resource"
+                              maxlength="1000" rows="3"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="resourceUrl">Resource URL</label>
+                    <input type="url" id="resourceUrl" name="resourceUrl"
+                           placeholder="https://example.com"
+                           required maxlength="500">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="skillId">Link to skill</label>
+                    <select id="skillId" name="skillId" required>
+                        <option value="">Select a skill</option>
+                        <option th:each="skill : ${skills}"
+                                th:value="${skill.id}"
+                                th:text="${skill.skillName}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"
+                            th:disabled="${#lists.isEmpty(skills)}">
+                        + Add Learning Resource
+                    </button>
+                    <p th:if="${#lists.isEmpty(skills)}" class="form-hint">
+                        Add a skill before creating a learning resource.
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-list-heading">
+            <h3>Current Learning Resources</h3>
+            <span class="item-count"
+                  th:text="${#lists.size(resources)} + ' resources'">0 resources</span>
+        </div>
+
+        <p th:if="${#lists.isEmpty(resources)}" class="empty-state">
+            No learning resources have been added yet.
+        </p>
+
+        <div class="admin-items-grid">
+            <article class="admin-item-card resource-item"
+                     th:each="resource : ${resources}">
+
+                <span class="item-category"
+                      th:text="${resource.resourceType}">Type</span>
+
+                <h4 th:text="${resource.title}">Resource title</h4>
+                <p th:text="${resource.description}">Resource description</p>
+
+                <a class="resource-link"
+                   th:href="${resource.resourceUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open resource ↗
+                </a>
+
+                <form th:action="@{/admin/resources/delete}" method="post"
+                      onsubmit="return confirm('Are you sure you want to delete this resource?');">
+                    <input type="hidden" name="resourceId"
+                           th:value="${resource.id}">
+                    <button type="submit" class="btn btn-danger-outline">
+                        Delete resource
+                    </button>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <!-- Registered users -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">COMMUNITY</p>
+                <h2>Registered Users</h2>
+                <p class="section-description">
+                    View accounts registered on the SkillPath platform.
+                </p>
+            </div>
+            <span class="item-count"
+                  th:text="${#lists.size(users)} + ' users'">0 users</span>
+        </div>
+
+        <div class="admin-panel user-list-panel">
+            <p th:if="${#lists.isEmpty(users)}" class="empty-state">
+                No registered users yet.
+            </p>
+
+            <div class="user-row" th:each="user : ${users}">
+                <div class="user-avatar"
+                     th:text="${#strings.substring(user.fullName, 0, 1).toUpperCase()}">U</div>
+
+                <div class="user-details">
+                    <strong th:text="${user.fullName}">User name</strong>
+                    <span th:text="${user.email}">user@example.com</span>
+                </div>
+
+                <span class="role-badge" th:text="${user.role}">STUDENT</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="dashboard-footer">
+        <p>SkillPath · Administration</p>
+        <a th:href="@{/}">Back to homepage</a>
+    </footer>
+
+</main>
+
+</body>
+</html>

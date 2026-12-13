@@ -1,15 +1,30 @@
+
 ### Get all skills
+# Sends a GET request to retrieve all available skills.
+# Expected result: A JSON list of skills.
 GET http://localhost:8080/api/skills
 Accept: application/json
 
+
 ### Test missing learning resource
+# Requests a resource with ID 99999, which should not exist.
+# Tests whether the application handles a missing resource correctly.
+# Expected result: HTTP 404 Not Found.
 GET http://localhost:8080/api/resources/99999
 Accept: application/json
 
+
 ### Get an existing resource
+# Requests the learning resource with ID 1.
+# Expected result: Resource details returned as JSON,
+# provided that a resource with ID 1 exists in the database.
 GET http://localhost:8080/api/resources/1
 Accept: application/json
 
+
 ### Test missing resource
+# Another request for a resource with ID 99999.
+# This duplicates the missing-resource test above.
+# You only need one of these requests unless you want to test it twice.
 GET http://localhost:8080/api/resources/99999
 Accept: application/json

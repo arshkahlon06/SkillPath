@@ -29,6 +29,7 @@ Students can:
 - Remove skills from their profile.
 - View learning resources related to their selected skills.
 - Log out securely.
+- View their account information and saved skills on a dedicated profile page.
 
 The learning resource recommendations are based on the skills recorded in the student's profile.
 
@@ -98,6 +99,10 @@ There are several relationships between these tables. A student can select multi
 
 I used JPA entity relationships to represent these connections in the Java application.
 
+### Sample Database Data
+
+The project includes a sample SQL script at `database/skillpath_sample_data.sql`. It contains example skills, learning resources and their relationships. The script can be executed against the `skillpath_db` PostgreSQL database to populate it with sample data.
+
 ## 6. Login and Application Security
 
 Spring Security is used to manage authentication and access to different parts of the application.
@@ -160,6 +165,7 @@ The following functionality was tested:
 - Checking that administrators cannot access student pages.
 - Testing registration and form validation.
 - Testing the REST API and its error response for a missing resource.
+- Opening the student profile page and checking the displayed account information.
 
 ### Automated testing
 
@@ -216,7 +222,7 @@ Tests can be run directly through IntelliJ IDEA by opening the test directory an
 
 They can also be executed using Maven:
 
-`mvn test`
+'.\mvnw.cmd test'
 
 Make sure the database environment variable is configured when running the full test suite, as the application context test loads the Spring application.
 
@@ -238,6 +244,5 @@ https://github.com/arshkahlon06/SkillPath
 
 There are several features that could be added to SkillPath in the future, including:
 
-- A dedicated student profile page.
 - More detailed progress tracking for individual skills.
 - Additional learning resource categories and filtering.
